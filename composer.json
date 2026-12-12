@@ -1,0 +1,22 @@
+{
+    "name": "aipf/ai-photo-feedback",
+    "description": "Claude-powered photo feedback for WordPress",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Geir Arnesen",
+            "email": "geir.arnesen@gmail.com"
+        }
+    ],
+    "require": {
+        "anthropic-ai/sdk": "^1.20",
+        "guzzlehttp/guzzle": "^7",
+        "php": ">=8.1"
+    },
+    "config": {
+        "platform": {
+            "php": "8.1.0"
+        }
+    }
+}
