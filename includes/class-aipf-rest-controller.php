@@ -85,12 +85,14 @@ final class AIPF_Rest_Controller {
 				$result = AIPF_Feedback_Service::get_feedback( $image['bytes'], $image['mime'], $prompt );
 			}
 		} catch ( AIPF_Exception $e ) {
+			AIPF_Usage_Log::record( wp_get_current_user(), $mode, 'error' );
 			return self::error( 'aipf_feedback_failed', $e->getMessage(), 502 );
 		} finally {
 			delete_transient( $lock );
 		}
 
 		self::count_usage( $user_id );
+		AIPF_Usage_Log::record( wp_get_current_user(), $mode, 'ok' );
 
 		return rest_ensure_response(
 			array(

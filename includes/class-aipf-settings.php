@@ -60,6 +60,8 @@ final class AIPF_Settings {
 			'allowed_roles'  => array(),
 			'daily_limit'    => 10,
 			'max_upload_mb'  => self::MAX_UPLOAD_MB_LIMIT,
+			'log_usage'      => false,
+			'log_retention_months' => 12,
 		);
 	}
 
@@ -201,6 +203,8 @@ final class AIPF_Settings {
 
 		$out['daily_limit']   = max( 0, min( 1000, (int) ( $in['daily_limit'] ?? $old['daily_limit'] ) ) );
 		$out['max_upload_mb'] = max( 1, min( self::MAX_UPLOAD_MB_LIMIT, (int) ( $in['max_upload_mb'] ?? $old['max_upload_mb'] ) ) );
+		$out['log_usage']     = ! empty( $in['log_usage'] );
+		$out['log_retention_months'] = max( 0, min( 120, (int) ( $in['log_retention_months'] ?? $old['log_retention_months'] ) ) );
 
 		return $out;
 	}
@@ -381,6 +385,61 @@ final class AIPF_Settings {
 							<p class="description"><?php esc_html_e( 'Largest file the server accepts, at most 5 MB (the Claude API limit). Users can pick photos up to 20 MB: the browser scales them down to the resolution Claude uses before uploading, which usually gives files of 1-2 MB. The server\'s upload_max_filesize also applies.', 'ai-photo-feedback' ); ?></p>
 						</td>
 					</tr>
+				</table>
+
+				<h2><?php esc_html_e( 'Usage log', 'ai-photo-feedback' ); ?></h2>
+				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Log usage', 'ai-photo-feedback' ); ?></th>
+						<td>
+							<label>
+								<input type="checkbox" name="<?php echo esc_attr( $name ); ?>[log_usage]" value="1" <?php checked( ! empty( $s['log_usage'] ) ); ?> />
+								<?php esc_html_e( 'Write a line to a log file for each review: time, user ID, username, mode and result', 'ai-photo-feedback' ); ?>
+							</label>
+							<p class="description">
+								<?php esc_html_e( 'One file per month. The log contains personal data, so mention it in your privacy policy. To keep it outside the web folder, define AIPF_LOG_DIR in wp-config.php.', 'ai-photo-feedback' ); ?>
+							</p>
+							<p class="description">
+								<?php esc_html_e( 'This month\'s file:', 'ai-photo-feedback' ); ?>
+								<code><?php echo esc_html( AIPF_Usage_Log::path() ); ?></code>
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="aipf-retention"><?php esc_html_e( 'Keep logs for (months)', 'ai-photo-feedback' ); ?></label></th>
+						<td>
+							<input type="number" id="aipf-retention" name="<?php echo esc_attr( $name ); ?>[log_retention_months]" value="<?php echo esc_attr( (string) $s['log_retention_months'] ); ?>" min="0" max="120" class="small-text" />
+							<p class="description"><?php esc_html_e( 'Monthly log files older than this are deleted automatically, once a day and when you save these settings. 0 keeps them forever. Keep logs no longer than you need them.', 'ai-photo-feedback' ); ?></p>
+						</td>
+					</tr>
+					<?php $entries = AIPF_Usage_Log::tail( 20 ); ?>
+					<?php if ( $entries ) : ?>
+						<tr>
+							<th scope="row"><?php esc_html_e( 'Latest entries', 'ai-photo-feedback' ); ?></th>
+							<td>
+								<table class="widefat striped" style="max-width:640px">
+									<thead>
+										<tr>
+											<th><?php esc_html_e( 'Time', 'ai-photo-feedback' ); ?></th>
+											<th><?php esc_html_e( 'User ID', 'ai-photo-feedback' ); ?></th>
+											<th><?php esc_html_e( 'Username', 'ai-photo-feedback' ); ?></th>
+											<th><?php esc_html_e( 'Mode', 'ai-photo-feedback' ); ?></th>
+											<th><?php esc_html_e( 'Result', 'ai-photo-feedback' ); ?></th>
+										</tr>
+									</thead>
+									<tbody>
+										<?php foreach ( $entries as $entry ) : ?>
+											<tr>
+												<?php foreach ( array_pad( explode( "\t", $entry ), 5, '' ) as $field ) : ?>
+													<td><?php echo esc_html( $field ); ?></td>
+												<?php endforeach; ?>
+											</tr>
+										<?php endforeach; ?>
+									</tbody>
+								</table>
+							</td>
+						</tr>
+					<?php endif; ?>
 				</table>
 
 				<?php submit_button(); ?>

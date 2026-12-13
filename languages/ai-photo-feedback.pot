@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: AI Photo Feedback 1.1.0\n"
+"Project-Id-Version: AI Photo Feedback\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 21:14+0100\n"
+"POT-Creation-Date: 2026-12-13 12:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -135,21 +135,21 @@ msgstr ""
 msgid "Your previous photo is still being reviewed. Please wait."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:106
+#: includes/class-aipf-rest-controller.php:108
 msgid "Please choose a photo to upload."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:112
-#: includes/class-aipf-rest-controller.php:126
+#: includes/class-aipf-rest-controller.php:114
+#: includes/class-aipf-rest-controller.php:128
 msgid "The upload failed. Please try again."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:121
+#: includes/class-aipf-rest-controller.php:123
 msgid "Please upload a JPEG, PNG or WebP image."
 msgstr ""
 
 #. translators: %d: size in MB
-#: includes/class-aipf-rest-controller.php:161
+#: includes/class-aipf-rest-controller.php:163
 #: includes/class-aipf-shortcode.php:74
 #, php-format
 msgid "The image is too large. The maximum is %d MB."
@@ -199,180 +199,240 @@ msgstr ""
 msgid "Emotional impact"
 msgstr ""
 
-#: includes/class-aipf-settings.php:121 includes/class-aipf-settings.php:122
-#: includes/class-aipf-settings.php:239
+#: includes/class-aipf-settings.php:123 includes/class-aipf-settings.php:124
+#: includes/class-aipf-settings.php:243
 msgid "AI Photo Feedback"
 msgstr ""
 
-#: includes/class-aipf-settings.php:143
+#: includes/class-aipf-settings.php:145
 msgid "Settings"
 msgstr ""
 
-#: includes/class-aipf-settings.php:158
+#: includes/class-aipf-settings.php:160
 msgid "Testing…"
 msgstr ""
 
-#: includes/class-aipf-settings.php:211
+#: includes/class-aipf-settings.php:215
 msgid "Not allowed."
 msgstr ""
 
 #. translators: %s: model name
-#: includes/class-aipf-settings.php:221
+#: includes/class-aipf-settings.php:225
 #, php-format
 msgid "Connected. %s is available to this API key."
 msgstr ""
 
 #. translators: %s: shortcode
-#: includes/class-aipf-settings.php:244
+#: includes/class-aipf-settings.php:248
 #, php-format
 msgid ""
 "Add %s to a page to show the upload form. Only logged-in users can use it."
 msgstr ""
 
-#: includes/class-aipf-settings.php:253
+#: includes/class-aipf-settings.php:257
 msgid "Claude API connection"
 msgstr ""
 
-#: includes/class-aipf-settings.php:256
+#: includes/class-aipf-settings.php:260
 msgid "Anthropic API key"
 msgstr ""
 
-#: includes/class-aipf-settings.php:259
+#: includes/class-aipf-settings.php:263
 msgid "Set by the AIPF_ANTHROPIC_API_KEY constant in wp-config.php."
 msgstr ""
 
 #. translators: %s: last 4 characters
-#: includes/class-aipf-settings.php:262
+#: includes/class-aipf-settings.php:266
 #, php-format
 msgid "Saved (ends in %s). Leave blank to keep."
 msgstr ""
 
-#: includes/class-aipf-settings.php:264
+#: includes/class-aipf-settings.php:268
 msgid "Remove saved key"
 msgstr ""
 
-#: includes/class-aipf-settings.php:267
+#: includes/class-aipf-settings.php:271
 msgid ""
 "Create a key in the Claude Console (platform.claude.com). The key is stored "
 "in the WordPress database; to keep it out of the database, define "
 "AIPF_ANTHROPIC_API_KEY in wp-config.php instead."
 msgstr ""
 
-#: includes/class-aipf-settings.php:273
+#: includes/class-aipf-settings.php:277
 msgid "Model"
 msgstr ""
 
-#: includes/class-aipf-settings.php:283
+#: includes/class-aipf-settings.php:287
 msgid "Effort"
 msgstr ""
 
-#: includes/class-aipf-settings.php:290
+#: includes/class-aipf-settings.php:294
 msgid ""
 "How much Claude thinks before answering. Higher is slower and uses more "
 "tokens."
 msgstr ""
 
-#: includes/class-aipf-settings.php:294
+#: includes/class-aipf-settings.php:298
 msgid "Test"
 msgstr ""
 
-#: includes/class-aipf-settings.php:296
+#: includes/class-aipf-settings.php:300
 msgid "Test connection"
 msgstr ""
 
-#: includes/class-aipf-settings.php:298
+#: includes/class-aipf-settings.php:302
 msgid "Uses the saved settings, so save changes first. This check is free."
 msgstr ""
 
-#: includes/class-aipf-settings.php:303
+#: includes/class-aipf-settings.php:307
 msgid "Prompts"
 msgstr ""
 
-#: includes/class-aipf-settings.php:306
+#: includes/class-aipf-settings.php:310
 msgid "Instructions for Claude"
 msgstr ""
 
-#: includes/class-aipf-settings.php:309
+#: includes/class-aipf-settings.php:313
 msgid ""
 "Sent with every request as the system prompt: how Claude should judge photos "
 "and format its feedback. Users do not see it."
 msgstr ""
 
-#: includes/class-aipf-settings.php:313
+#: includes/class-aipf-settings.php:317
 msgid "Default prompt"
 msgstr ""
 
-#: includes/class-aipf-settings.php:316
+#: includes/class-aipf-settings.php:320
 msgid ""
 "Pre-filled in the text field under the photo. Users can edit it; if they "
 "empty the field, this text is used."
 msgstr ""
 
-#: includes/class-aipf-settings.php:321
+#: includes/class-aipf-settings.php:325
 msgid "Scorecard"
 msgstr ""
 
 #. translators: 1: shortcode with scorecard mode, 2: shortcode without print button
-#: includes/class-aipf-settings.php:326
+#: includes/class-aipf-settings.php:330
 #, php-format
 msgid ""
 "Use %1$s to show a scorecard instead of free-text feedback. Add print=\"no\" "
 "to hide the print / save as PDF button, e.g. %2$s."
 msgstr ""
 
-#: includes/class-aipf-settings.php:334
+#: includes/class-aipf-settings.php:338
 msgid "Scorecard instructions"
 msgstr ""
 
-#: includes/class-aipf-settings.php:337
+#: includes/class-aipf-settings.php:341
 msgid ""
 "System prompt in scorecard mode, used instead of \"Instructions for "
 "Claude\". Describe what each score means, so scores stay consistent. The "
 "layout of the answer is fixed by the plugin."
 msgstr ""
 
-#: includes/class-aipf-settings.php:341
+#: includes/class-aipf-settings.php:345
 msgid "Categories"
 msgstr ""
 
 #. translators: %d: maximum number of categories
-#: includes/class-aipf-settings.php:347
+#: includes/class-aipf-settings.php:351
 #, php-format
 msgid ""
 "One per line, at most %d. Each is scored from 1 to 10; the overall score is "
 "their average."
 msgstr ""
 
-#: includes/class-aipf-settings.php:354
+#: includes/class-aipf-settings.php:358
 msgid "Access and limits"
 msgstr ""
 
-#: includes/class-aipf-settings.php:357
+#: includes/class-aipf-settings.php:361
 msgid "Who can use it"
 msgstr ""
 
-#: includes/class-aipf-settings.php:366
+#: includes/class-aipf-settings.php:370
 msgid "Leave all unchecked to allow every logged-in user."
 msgstr ""
 
-#: includes/class-aipf-settings.php:371
+#: includes/class-aipf-settings.php:375
 msgid "Requests per user per day"
 msgstr ""
 
-#: includes/class-aipf-settings.php:374
+#: includes/class-aipf-settings.php:378
 msgid "0 means no limit. Only successful requests count."
 msgstr ""
 
-#: includes/class-aipf-settings.php:378
+#: includes/class-aipf-settings.php:382
 msgid "Maximum image size (MB)"
 msgstr ""
 
-#: includes/class-aipf-settings.php:381
+#: includes/class-aipf-settings.php:385
 msgid ""
 "Largest file the server accepts, at most 5 MB (the Claude API limit). Users "
 "can pick photos up to 20 MB: the browser scales them down to the resolution "
 "Claude uses before uploading, which usually gives files of 1-2 MB. The "
 "server's upload_max_filesize also applies."
+msgstr ""
+
+#: includes/class-aipf-settings.php:390
+msgid "Usage log"
+msgstr ""
+
+#: includes/class-aipf-settings.php:393
+msgid "Log usage"
+msgstr ""
+
+#: includes/class-aipf-settings.php:397
+msgid ""
+"Write a line to a log file for each review: time, user ID, username, mode "
+"and result"
+msgstr ""
+
+#: includes/class-aipf-settings.php:400
+msgid ""
+"One file per month. The log contains personal data, so mention it in your "
+"privacy policy. To keep it outside the web folder, define AIPF_LOG_DIR in wp-"
+"config.php."
+msgstr ""
+
+#: includes/class-aipf-settings.php:403
+msgid "This month's file:"
+msgstr ""
+
+#: includes/class-aipf-settings.php:409
+msgid "Keep logs for (months)"
+msgstr ""
+
+#: includes/class-aipf-settings.php:412
+msgid ""
+"Monthly log files older than this are deleted automatically, once a day and "
+"when you save these settings. 0 keeps them forever. Keep logs no longer than "
+"you need them."
+msgstr ""
+
+#: includes/class-aipf-settings.php:418
+msgid "Latest entries"
+msgstr ""
+
+#: includes/class-aipf-settings.php:423
+msgid "Time"
+msgstr ""
+
+#: includes/class-aipf-settings.php:424
+msgid "User ID"
+msgstr ""
+
+#: includes/class-aipf-settings.php:425
+msgid "Username"
+msgstr ""
+
+#: includes/class-aipf-settings.php:426
+msgid "Mode"
+msgstr ""
+
+#: includes/class-aipf-settings.php:427
+msgid "Result"
 msgstr ""
 
 #: includes/class-aipf-shortcode.php:35
