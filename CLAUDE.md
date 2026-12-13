@@ -9,6 +9,7 @@ A WordPress plugin (no build step) that lets logged-in users upload a photo via 
 ## Commands
 
 ```bash
+./build.sh                     # release zip in dist/ (clean copy, composer --no-dev, .mo, checks, smoke test); vendor/ is not in git
 composer install --no-dev      # vendor/ must exist; the plugin shows an admin notice and does nothing without it
 php tests/smoke.php            # offline test of the Claude call (stubs WP, mocks HTTP); exits non-zero on failure
 php -l includes/*.php          # syntax check
