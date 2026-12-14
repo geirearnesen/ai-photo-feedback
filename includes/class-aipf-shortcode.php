@@ -4,6 +4,8 @@
  *
  * Optional attributes:
  *   mode="feedback|scorecard"  free-text feedback (default) or a scored scorecard
+ *   tone="choose|gentle|thorough"  feedback mode only: let the user pick "Gentle tips" or
+ *                              "Thorough critique" (default), or fix one and hide the choice
  *   print="yes|no"             show the "Print / save as PDF" button (default yes)
  *   title, description         heading and text above the form
  * Example: [ai_photo_feedback mode="scorecard" title="Photo review"]
@@ -31,6 +33,7 @@ final class AIPF_Shortcode {
 		$atts = shortcode_atts(
 			array(
 				'mode'        => 'feedback',
+				'tone'        => 'choose',
 				'print'       => 'yes',
 				'title'       => __( 'AI photo review', 'ai-photo-feedback' ),
 				'description' => __( 'Get constructive feedback on your photos and develop as a photographer.', 'ai-photo-feedback' ),
@@ -61,6 +64,12 @@ final class AIPF_Shortcode {
 		}
 
 		$mode  = 'scorecard' === strtolower( trim( (string) $atts['mode'] ) ) ? 'scorecard' : 'feedback';
+		$tone  = strtolower( trim( (string) $atts['tone'] ) );
+		$tone  = isset( AIPF_Feedback_Service::TONES[ $tone ] ) ? $tone : 'choose';
+		$tones = array(
+			'gentle'   => array( __( 'Gentle tips', 'ai-photo-feedback' ), __( 'Encouraging, with the few changes that matter most', 'ai-photo-feedback' ) ),
+			'thorough' => array( __( 'Thorough critique', 'ai-photo-feedback' ), __( 'Honest and detailed, like a competition judge', 'ai-photo-feedback' ) ),
+		);
 		$print = ! in_array( strtolower( trim( (string) $atts['print'] ) ), array( 'no', 'false', '0', 'off' ), true );
 
 		$settings  = AIPF_Settings::get();
@@ -100,6 +109,8 @@ final class AIPF_Shortcode {
 					'remaining'  => __( 'Reviews left today: %d', 'ai-photo-feedback' ),
 					'print'           => __( 'Print / save as PDF', 'ai-photo-feedback' ),
 					'feedbackTitle'   => __( 'Photo feedback', 'ai-photo-feedback' ),
+					'feedbackType'    => __( 'Type', 'ai-photo-feedback' ),
+					'tones'           => array_map( static fn( $t ) => $t[0], $tones ),
 					'scorecardTitle'  => __( 'Photo scorecard', 'ai-photo-feedback' ),
 					'image'           => __( 'Image', 'ai-photo-feedback' ),
 					'date'            => __( 'Date', 'ai-photo-feedback' ),
@@ -149,6 +160,21 @@ final class AIPF_Shortcode {
 						<span class="aipf-drop-hint"><?php esc_html_e( 'Click or drop to choose another photo', 'ai-photo-feedback' ); ?></span>
 					</span>
 				</label>
+
+				<?php if ( 'feedback' === $mode && 'choose' === $tone ) : ?>
+					<fieldset class="aipf-field aipf-tones">
+						<legend><?php esc_html_e( 'Type of feedback', 'ai-photo-feedback' ); ?></legend>
+						<?php foreach ( $tones as $value => [ $label, $hint ] ) : ?>
+							<label class="aipf-tone">
+								<input type="radio" name="tone" value="<?php echo esc_attr( $value ); ?>" <?php checked( 'gentle', $value ); ?> />
+								<span class="aipf-tone-label"><?php echo esc_html( $label ); ?></span>
+								<span class="aipf-tone-hint"><?php echo esc_html( $hint ); ?></span>
+							</label>
+						<?php endforeach; ?>
+					</fieldset>
+				<?php elseif ( 'feedback' === $mode ) : ?>
+					<input type="hidden" name="tone" value="<?php echo esc_attr( $tone ); ?>" />
+				<?php endif; ?>
 
 				<div class="aipf-field">
 					<label for="<?php echo esc_attr( $id ); ?>-prompt"><?php esc_html_e( 'What would you like feedback on?', 'ai-photo-feedback' ); ?></label>

@@ -19,6 +19,7 @@ $GLOBALS['aipf_test'] = array(
 		'model'         => 'claude-opus-5-5',
 		'effort'        => 'medium',
 		'system_prompt' => 'SYS',
+		'critique_prompt' => 'CRIT',
 	),
 	'history' => array(),
 	'mock'    => null,
@@ -77,6 +78,14 @@ check( 'model, effort, fallbacks, system', 'claude-opus-5-5' === $body['model'] 
 check( 'image block is base64 with media_type', 'image' === $image['type'] && 'image/png' === $image['source']['media_type'] && base64_encode( 'img-bytes' ) === $image['source']['data'] );
 check( 'user prompt follows the image', 'How is the light?' === $body['messages'][0]['content'][1]['text'] );
 check( 'returns feedback text', "## Nice\n- good light" === $result['feedback'] && false === $result['truncated'] );
+
+// 1b. "Thorough critique" uses its own system prompt; unknown tones fall back to gentle.
+respond( 200, $message );
+AIPF_Feedback_Service::get_feedback( 'x', 'image/png', 'p', 'thorough' );
+check( 'thorough tone sends the critique prompt', 'CRIT' === json_decode( (string) $GLOBALS['aipf_test']['history'][0]['request']->getBody(), true )['system'] );
+respond( 200, $message );
+AIPF_Feedback_Service::get_feedback( 'x', 'image/png', 'p', 'bogus' );
+check( 'unknown tone falls back to gentle', 'SYS' === json_decode( (string) $GLOBALS['aipf_test']['history'][0]['request']->getBody(), true )['system'] );
 
 // 2. max_tokens is reported as truncated.
 respond( 200, array_merge( $message, array( 'stop_reason' => 'max_tokens' ) ) );

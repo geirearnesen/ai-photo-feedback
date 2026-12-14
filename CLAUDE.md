@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A WordPress plugin (no build step) that lets logged-in users upload a photo via the `[ai_photo_feedback]` shortcode and get feedback from Claude, either as free-text feedback (`mode="feedback"`, default) or as a scored scorecard (`mode="scorecard"`, modelled on `doc/scorecard.pdf`). Other attributes: `print="no"` hides the print / save-as-PDF button; `title` / `description` set the card header. The front-end design follows `doc/new-user-ui.png` (card, drag-and-drop zone, prompt pre-filled with the admin default prompt, full-width button). Admins configure it under **Settings → AI Photo Feedback**. Requires PHP 8.1+ and WordPress 6.0+.
+A WordPress plugin (no build step) that lets logged-in users upload a photo via the `[ai_photo_feedback]` shortcode and get feedback from Claude, either as free-text feedback (`mode="feedback"`, default) or as a scored scorecard (`mode="scorecard"`, modelled on `doc/scorecard.pdf`). In feedback mode the user picks "Gentle tips" or "Thorough critique" (`tone="choose"`, default; `tone="gentle"`/`"thorough"` fixes one and hides the choice). Other attributes: `print="no"` hides the print / save-as-PDF button; `title` / `description` set the card header. The front-end design follows `doc/new-user-ui.png` (card, drag-and-drop zone, prompt pre-filled with the admin default prompt, full-width button). Admins configure it under **Settings → AI Photo Feedback**. Requires PHP 8.1+ and WordPress 6.0+.
 
 ## Commands
 
@@ -37,7 +37,7 @@ Request flow: shortcode renders form → `assets/aipf.js` (drop zone or file pic
 
 ## Conventions and gotchas
 
-- **Prompts:** the admin "Instructions for Claude" setting is sent as the `system` prompt on every request; the admin "Default prompt" is used as the user text only when the user leaves theirs empty (and is the textarea placeholder).
+- **Prompts:** in feedback mode the system prompt depends on the tone: `system_prompt` (admin "Instructions: Gentle tips"; key kept from before tones existed) or `critique_prompt` ("Instructions: Thorough critique"), mapped in `AIPF_Feedback_Service::TONES`; scorecard mode uses `scorecard_prompt` and ignores the tone. The usage log records the mode as `feedback-gentle`, `feedback-thorough` or `scorecard`; the admin "Default prompt" is used as the user text only when the user leaves theirs empty (and is the textarea placeholder).
 - **SDK parameter names:** the PHP SDK takes camelCase named args (`maxTokens`, `outputConfig`) and camelCase nested keys (`'mediaType'` in image sources), serialized to snake_case on the wire. Check `vendor/anthropic-ai/sdk/src` for exact shapes rather than guessing. The SDK sends the key as `Authorization: Bearer`.
 - **API key:** the `AIPF_ANTHROPIC_API_KEY` constant in `wp-config.php` overrides the DB-stored key. The key is always passed explicitly to `new Client(apiKey: ...)` so the SDK never falls back to server env vars or CLI profiles. Never echo the saved key into the settings page (it shows only the last 4 chars).
 - **`AIPF_Settings::sanitize()` must stay idempotent:** WordPress runs it twice when the option is first created (second pass gets its own output). A blank key field means "keep the saved key".

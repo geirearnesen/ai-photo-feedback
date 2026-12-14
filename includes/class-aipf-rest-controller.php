@@ -77,22 +77,25 @@ final class AIPF_Rest_Controller {
 		}
 
 		$mode = 'scorecard' === $request->get_param( 'mode' ) ? 'scorecard' : 'feedback';
+		$tone = (string) $request->get_param( 'tone' );
+		$tone = isset( AIPF_Feedback_Service::TONES[ $tone ] ) ? $tone : 'gentle';
+		$kind = 'scorecard' === $mode ? $mode : $mode . '-' . $tone; // For the usage log.
 
 		try {
 			if ( 'scorecard' === $mode ) {
 				$result = array( 'scorecard' => AIPF_Feedback_Service::get_scorecard( $image['bytes'], $image['mime'], $prompt ) );
 			} else {
-				$result = AIPF_Feedback_Service::get_feedback( $image['bytes'], $image['mime'], $prompt );
+				$result = AIPF_Feedback_Service::get_feedback( $image['bytes'], $image['mime'], $prompt, $tone ) + array( 'tone' => $tone );
 			}
 		} catch ( AIPF_Exception $e ) {
-			AIPF_Usage_Log::record( wp_get_current_user(), $mode, 'error' );
+			AIPF_Usage_Log::record( wp_get_current_user(), $kind, 'error' );
 			return self::error( 'aipf_feedback_failed', $e->getMessage(), 502 );
 		} finally {
 			delete_transient( $lock );
 		}
 
 		self::count_usage( $user_id );
-		AIPF_Usage_Log::record( wp_get_current_user(), $mode, 'ok' );
+		AIPF_Usage_Log::record( wp_get_current_user(), $kind, 'ok' );
 
 		return rest_ensure_response(
 			array(

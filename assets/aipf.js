@@ -124,7 +124,8 @@
 	function renderFeedback(json, meta) {
 		var report = el('div', 'aipf-report aipf-report-feedback');
 		// The header is only shown when printing; on screen the photo is already in the form.
-		report.appendChild(reportHead(cfg.i18n.feedbackTitle, meta, null, 'aipf-print-only'));
+		var tone = json.tone && cfg.i18n.tones[json.tone];
+		report.appendChild(reportHead(cfg.i18n.feedbackTitle, meta, tone ? [[cfg.i18n.feedbackType, tone]] : null, 'aipf-print-only'));
 		var body = el('div', 'aipf-feedback-body');
 		var html = renderMarkdown(json.feedback || '');
 		if (json.truncated) {
@@ -409,6 +410,9 @@
 					data.append('image', upload.blob, upload.name);
 					data.append('prompt', prompt.value);
 					data.append('mode', mode);
+					if (form.elements.tone) {
+						data.append('tone', form.elements.tone.value);
+					}
 					setStatus(cfg.i18n.working);
 					return fetch(cfg.restUrl, {
 						method: 'POST',

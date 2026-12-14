@@ -53,8 +53,15 @@ final class AIPF_Feedback_Service {
 	 * @return array{feedback: string, truncated: bool}
 	 * @throws AIPF_Exception With a user-facing message.
 	 */
-	public static function get_feedback( string $image_bytes, string $mime_type, string $prompt ): array {
-		$message = self::create_message( AIPF_Settings::get()['system_prompt'], $image_bytes, $mime_type, $prompt );
+	/** Feedback tones: the key is sent by the form, the value is the setting holding its system prompt. */
+	public const TONES = array(
+		'gentle'   => 'system_prompt',
+		'thorough' => 'critique_prompt',
+	);
+
+	public static function get_feedback( string $image_bytes, string $mime_type, string $prompt, string $tone = 'gentle' ): array {
+		$setting = self::TONES[ $tone ] ?? self::TONES['gentle'];
+		$message = self::create_message( AIPF_Settings::get()[ $setting ], $image_bytes, $mime_type, $prompt );
 		$text    = self::text_of( $message );
 		if ( '' === trim( $text ) ) {
 			throw new AIPF_Exception( __( 'Claude returned an empty answer. Please try again.', 'ai-photo-feedback' ) );

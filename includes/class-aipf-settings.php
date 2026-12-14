@@ -45,6 +45,7 @@ final class AIPF_Settings {
 			'model'          => 'claude-opus-5-5',
 			'effort'         => 'medium',
 			'system_prompt'  => "You are an experienced, encouraging photography mentor. Give honest, specific feedback on the photo the user shares.\n\nCover composition, light, exposure, colour, focus and subject, but only where relevant. Start with what works, then give the two or three changes that would improve the photo most, each with a concrete tip. Answer the user's own question if they asked one. Keep it under 300 words and use short markdown headings and bullet lists. Reply in the same language as the user's message.",
+			'critique_prompt' => "You are an experienced, demanding photography critic, like a judge in a serious competition or a portfolio review. Give a thorough, honest critique of the photo the user shares. Be direct and name weaknesses plainly, without softening them, but stay respectful and constructive.\n\nGo through composition, light, exposure, colour, focus and sharpness, subject and moment, story and emotional impact, and processing. For each, say specifically what works and what doesn't in this photo. Then list the most important improvements in order of impact, each with a concrete way to achieve it, in editing or when shooting. Answer the user's own question if they asked one. End with a short overall assessment. Use markdown headings and bullet lists, up to about 700 words. Reply in the same language as the user's message.",
 			'default_prompt' => __( 'Please give me feedback on this photo.', 'ai-photo-feedback' ),
 			'scorecard_prompt'     => "You are an experienced, demanding but fair photography judge. Score the photo the user shares honestly.\n\nScore each category from 1 to 10 in steps of 0.5, using the whole scale:\n- 9-10: exceptional, would stand out in a major competition\n- 8: strong portfolio image\n- 7: solid, clearly above average\n- 5-6: decent, with obvious weaknesses\n- 3-4: significant problems\n- 1-2: fundamental failures\nMost good amateur photos land between 5 and 8. Each category note is one short sentence about this specific photo.\n\nFirst impression: one or two sentences. What's working and what's not: two to four specific points each. Easy fixes: two to four concrete things the photographer can do, in editing or next time. Bottom line: at most two sentences. Title ideas: three short titles in each tone (serious, poetic, funny).\n\nTake the user's message into account. Write all text in the same language as the user's message.",
 			'scorecard_categories' => implode(
@@ -187,6 +188,9 @@ final class AIPF_Settings {
 		if ( isset( $in['system_prompt'] ) ) {
 			$out['system_prompt'] = sanitize_textarea_field( (string) $in['system_prompt'] );
 		}
+		if ( isset( $in['critique_prompt'] ) ) {
+			$out['critique_prompt'] = sanitize_textarea_field( (string) $in['critique_prompt'] );
+		}
 		if ( isset( $in['default_prompt'] ) ) {
 			$out['default_prompt'] = sanitize_textarea_field( (string) $in['default_prompt'] );
 		}
@@ -307,10 +311,26 @@ final class AIPF_Settings {
 				<h2><?php esc_html_e( 'Prompts', 'ai-photo-feedback' ); ?></h2>
 				<table class="form-table" role="presentation">
 					<tr>
-						<th scope="row"><label for="aipf-system"><?php esc_html_e( 'Instructions for Claude', 'ai-photo-feedback' ); ?></label></th>
+						<th scope="row"><label for="aipf-system"><?php esc_html_e( 'Instructions: Gentle tips', 'ai-photo-feedback' ); ?></label></th>
 						<td>
 							<textarea id="aipf-system" name="<?php echo esc_attr( $name ); ?>[system_prompt]" rows="8" class="large-text"><?php echo esc_textarea( $s['system_prompt'] ); ?></textarea>
-							<p class="description"><?php esc_html_e( 'Sent with every request as the system prompt: how Claude should judge photos and format its feedback. Users do not see it.', 'ai-photo-feedback' ); ?></p>
+							<p class="description"><?php esc_html_e( 'System prompt when the user chooses "Gentle tips" in feedback mode: how Claude should judge photos and format its feedback. Users do not see it.', 'ai-photo-feedback' ); ?></p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="aipf-critique"><?php esc_html_e( 'Instructions: Thorough critique', 'ai-photo-feedback' ); ?></label></th>
+						<td>
+							<textarea id="aipf-critique" name="<?php echo esc_attr( $name ); ?>[critique_prompt]" rows="8" class="large-text"><?php echo esc_textarea( $s['critique_prompt'] ); ?></textarea>
+							<p class="description">
+								<?php
+								printf(
+									/* translators: 1: shortcode attribute for gentle tips only, 2: for thorough critique only */
+									esc_html__( 'System prompt when the user chooses "Thorough critique". Users choose in the form; to offer only one of them, add %1$s or %2$s to the shortcode.', 'ai-photo-feedback' ),
+									'<code>tone="gentle"</code>',
+									'<code>tone="thorough"</code>'
+								);
+								?>
+							</p>
 						</td>
 					</tr>
 					<tr>

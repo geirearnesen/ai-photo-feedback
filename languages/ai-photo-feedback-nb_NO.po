@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AI Photo Feedback 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 12:11+0100\n"
+"POT-Creation-Date: 2026-12-13 19:22+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,72 +31,72 @@ msgid ""
 msgstr ""
 "Bildevurdering er ikke satt opp ennå. Kontakt nettstedets administrator."
 
-#: includes/class-aipf-feedback-service.php:60
+#: includes/class-aipf-feedback-service.php:67
 msgid "Claude returned an empty answer. Please try again."
 msgstr "Claude ga et tomt svar. Prøv igjen."
 
-#: includes/class-aipf-feedback-service.php:98
-#: includes/class-aipf-feedback-service.php:176
+#: includes/class-aipf-feedback-service.php:105
+#: includes/class-aipf-feedback-service.php:183
 msgid "Claude returned an incomplete scorecard. Please try again."
 msgstr "Claude returnerte et ufullstendig scorekort. Prøv igjen."
 
-#: includes/class-aipf-feedback-service.php:214
+#: includes/class-aipf-feedback-service.php:221
 msgid "Exceptional image"
 msgstr "Eksepsjonelt bilde"
 
-#: includes/class-aipf-feedback-service.php:217
+#: includes/class-aipf-feedback-service.php:224
 msgid "Strong portfolio image"
 msgstr "Sterkt porteføljebilde"
 
-#: includes/class-aipf-feedback-service.php:220
+#: includes/class-aipf-feedback-service.php:227
 msgid "Solid image"
 msgstr "Solid bilde"
 
-#: includes/class-aipf-feedback-service.php:223
+#: includes/class-aipf-feedback-service.php:230
 msgid "Good start, room to grow"
 msgstr "God start, rom for forbedring"
 
-#: includes/class-aipf-feedback-service.php:226
+#: includes/class-aipf-feedback-service.php:233
 msgid "Needs work"
 msgstr "Trenger mer arbeid"
 
-#: includes/class-aipf-feedback-service.php:228
+#: includes/class-aipf-feedback-service.php:235
 msgid "Keep practising"
 msgstr "Fortsett å øve"
 
-#: includes/class-aipf-feedback-service.php:286
+#: includes/class-aipf-feedback-service.php:293
 msgid ""
 "Claude could not give feedback on this image. Please try a different photo."
 msgstr "Claude kunne ikke vurdere dette bildet. Prøv et annet bilde."
 
-#: includes/class-aipf-feedback-service.php:304
+#: includes/class-aipf-feedback-service.php:311
 msgid "The feedback service is busy right now. Please try again in a minute."
 msgstr "Tjenesten er opptatt akkurat nå. Prøv igjen om et minutt."
 
-#: includes/class-aipf-feedback-service.php:307
+#: includes/class-aipf-feedback-service.php:314
 msgid "This image could not be processed. Please try a smaller JPEG or PNG."
 msgstr "Bildet kunne ikke behandles. Prøv et mindre JPEG- eller PNG-bilde."
 
-#: includes/class-aipf-feedback-service.php:310
+#: includes/class-aipf-feedback-service.php:317
 msgid "Could not reach the feedback service. Please try again."
 msgstr "Fikk ikke kontakt med tjenesten. Prøv igjen."
 
-#: includes/class-aipf-feedback-service.php:314
+#: includes/class-aipf-feedback-service.php:321
 msgid ""
 "Photo feedback is not working right now. Please contact the site "
 "administrator."
 msgstr ""
 "Bildevurderingen virker ikke akkurat nå. Kontakt nettstedets administrator."
 
-#: includes/class-aipf-feedback-service.php:316
+#: includes/class-aipf-feedback-service.php:323
 msgid "Something went wrong while getting feedback. Please try again."
 msgstr "Noe gikk galt under vurderingen. Prøv igjen."
 
-#: includes/class-aipf-feedback-service.php:325
+#: includes/class-aipf-feedback-service.php:332
 msgid "The API key was rejected. Check that it is correct and not revoked."
 msgstr "API-nøkkelen ble avvist. Sjekk at den er riktig og ikke tilbakekalt."
 
-#: includes/class-aipf-feedback-service.php:328
+#: includes/class-aipf-feedback-service.php:335
 msgid ""
 "This API key has no access to the selected model. Try another model or check "
 "the key's workspace."
@@ -104,18 +104,18 @@ msgstr ""
 "Denne API-nøkkelen har ikke tilgang til den valgte modellen. Prøv en annen "
 "modell, eller sjekk nøkkelens arbeidsområde."
 
-#: includes/class-aipf-feedback-service.php:331
+#: includes/class-aipf-feedback-service.php:338
 msgid ""
 "The Claude Console organization has no credits left. Add credits under "
 "Billing."
 msgstr ""
 "Organisasjonen i Claude Console er tom for kreditt. Fyll på under Billing."
 
-#: includes/class-aipf-feedback-service.php:334
+#: includes/class-aipf-feedback-service.php:341
 msgid "Rate limited by the Claude API. Try again shortly."
 msgstr "Claude API-et begrenser antall forespørsler. Prøv igjen om litt."
 
-#: includes/class-aipf-feedback-service.php:337
+#: includes/class-aipf-feedback-service.php:344
 msgid "Could not connect to the Claude API from this server: "
 msgstr "Fikk ikke kontakt med Claude API-et fra denne serveren: "
 
@@ -124,7 +124,7 @@ msgid "Please log in to get feedback on your photos."
 msgstr "Logg inn for å få tilbakemelding på bildene dine."
 
 #: includes/class-aipf-rest-controller.php:39
-#: includes/class-aipf-shortcode.php:53
+#: includes/class-aipf-shortcode.php:56
 msgid "Your account does not have access to photo feedback."
 msgstr "Kontoen din har ikke tilgang til bildevurdering."
 
@@ -133,7 +133,7 @@ msgid "You have reached today's limit. Please come back tomorrow."
 msgstr "Du har nådd dagens grense. Kom gjerne tilbake i morgen."
 
 #: includes/class-aipf-rest-controller.php:65
-#: includes/class-aipf-settings.php:48
+#: includes/class-aipf-settings.php:49
 msgid "Please give me feedback on this photo."
 msgstr "Gi meg gjerne tilbakemelding på dette bildet."
 
@@ -141,22 +141,22 @@ msgstr "Gi meg gjerne tilbakemelding på dette bildet."
 msgid "Your previous photo is still being reviewed. Please wait."
 msgstr "Det forrige bildet ditt vurderes fortsatt. Vent litt."
 
-#: includes/class-aipf-rest-controller.php:108
+#: includes/class-aipf-rest-controller.php:111
 msgid "Please choose a photo to upload."
 msgstr "Velg et bilde å laste opp."
 
-#: includes/class-aipf-rest-controller.php:114
-#: includes/class-aipf-rest-controller.php:128
+#: includes/class-aipf-rest-controller.php:117
+#: includes/class-aipf-rest-controller.php:131
 msgid "The upload failed. Please try again."
 msgstr "Opplastingen mislyktes. Prøv igjen."
 
-#: includes/class-aipf-rest-controller.php:123
+#: includes/class-aipf-rest-controller.php:126
 msgid "Please upload a JPEG, PNG or WebP image."
 msgstr "Last opp et bilde i JPEG-, PNG- eller WebP-format."
 
 #. translators: %d: size in MB
-#: includes/class-aipf-rest-controller.php:163
-#: includes/class-aipf-shortcode.php:74
+#: includes/class-aipf-rest-controller.php:166
+#: includes/class-aipf-shortcode.php:83
 #, php-format
 msgid "The image is too large. The maximum is %d MB."
 msgstr "Bildet er for stort. Maksimal størrelse er %d MB."
@@ -185,51 +185,51 @@ msgstr "Middels"
 msgid "High (most thorough)"
 msgstr "Høy (grundigst)"
 
-#: includes/class-aipf-settings.php:53
+#: includes/class-aipf-settings.php:54
 msgid "Composition"
 msgstr "Komposisjon"
 
-#: includes/class-aipf-settings.php:54
+#: includes/class-aipf-settings.php:55
 msgid "Light"
 msgstr "Lys"
 
-#: includes/class-aipf-settings.php:55
+#: includes/class-aipf-settings.php:56
 msgid "Moment"
 msgstr "Øyeblikk"
 
-#: includes/class-aipf-settings.php:56
+#: includes/class-aipf-settings.php:57
 msgid "Story"
 msgstr "Historie"
 
-#: includes/class-aipf-settings.php:57
+#: includes/class-aipf-settings.php:58
 msgid "Emotional impact"
 msgstr "Følelsesmessig effekt"
 
-#: includes/class-aipf-settings.php:123 includes/class-aipf-settings.php:124
-#: includes/class-aipf-settings.php:243
+#: includes/class-aipf-settings.php:124 includes/class-aipf-settings.php:125
+#: includes/class-aipf-settings.php:247
 msgid "AI Photo Feedback"
 msgstr "AI-bildevurdering"
 
-#: includes/class-aipf-settings.php:145
+#: includes/class-aipf-settings.php:146
 msgid "Settings"
 msgstr "Innstillinger"
 
-#: includes/class-aipf-settings.php:160
+#: includes/class-aipf-settings.php:161
 msgid "Testing…"
 msgstr "Tester …"
 
-#: includes/class-aipf-settings.php:215
+#: includes/class-aipf-settings.php:219
 msgid "Not allowed."
 msgstr "Ikke tillatt."
 
 #. translators: %s: model name
-#: includes/class-aipf-settings.php:225
+#: includes/class-aipf-settings.php:229
 #, php-format
 msgid "Connected. %s is available to this API key."
 msgstr "Tilkoblet. %s er tilgjengelig for denne API-nøkkelen."
 
 #. translators: %s: shortcode
-#: includes/class-aipf-settings.php:248
+#: includes/class-aipf-settings.php:252
 #, php-format
 msgid ""
 "Add %s to a page to show the upload form. Only logged-in users can use it."
@@ -237,29 +237,29 @@ msgstr ""
 "Legg %s inn på en side for å vise opplastingsskjemaet. Bare innloggede "
 "brukere kan bruke det."
 
-#: includes/class-aipf-settings.php:257
+#: includes/class-aipf-settings.php:261
 msgid "Claude API connection"
 msgstr "Tilkobling til Claude API"
 
-#: includes/class-aipf-settings.php:260
+#: includes/class-aipf-settings.php:264
 msgid "Anthropic API key"
 msgstr "Anthropic API-nøkkel"
 
-#: includes/class-aipf-settings.php:263
+#: includes/class-aipf-settings.php:267
 msgid "Set by the AIPF_ANTHROPIC_API_KEY constant in wp-config.php."
 msgstr "Satt med konstanten AIPF_ANTHROPIC_API_KEY i wp-config.php."
 
 #. translators: %s: last 4 characters
-#: includes/class-aipf-settings.php:266
+#: includes/class-aipf-settings.php:270
 #, php-format
 msgid "Saved (ends in %s). Leave blank to keep."
 msgstr "Lagret (slutter på %s). La feltet stå tomt for å beholde den."
 
-#: includes/class-aipf-settings.php:268
+#: includes/class-aipf-settings.php:272
 msgid "Remove saved key"
 msgstr "Fjern lagret nøkkel"
 
-#: includes/class-aipf-settings.php:271
+#: includes/class-aipf-settings.php:275
 msgid ""
 "Create a key in the Claude Console (platform.claude.com). The key is stored "
 "in the WordPress database; to keep it out of the database, define "
@@ -269,55 +269,65 @@ msgstr ""
 "WordPress-databasen. Vil du holde den utenfor databasen, definerer du "
 "AIPF_ANTHROPIC_API_KEY i wp-config.php i stedet."
 
-#: includes/class-aipf-settings.php:277
+#: includes/class-aipf-settings.php:281
 msgid "Model"
 msgstr "Modell"
 
-#: includes/class-aipf-settings.php:287
+#: includes/class-aipf-settings.php:291
 msgid "Effort"
 msgstr "Innsats"
 
-#: includes/class-aipf-settings.php:294
+#: includes/class-aipf-settings.php:298
 msgid ""
 "How much Claude thinks before answering. Higher is slower and uses more "
 "tokens."
 msgstr ""
 "Hvor mye Claude tenker før svaret. Høyere er tregere og bruker flere tokens."
 
-#: includes/class-aipf-settings.php:298
+#: includes/class-aipf-settings.php:302
 msgid "Test"
 msgstr "Test"
 
-#: includes/class-aipf-settings.php:300
+#: includes/class-aipf-settings.php:304
 msgid "Test connection"
 msgstr "Test tilkoblingen"
 
-#: includes/class-aipf-settings.php:302
+#: includes/class-aipf-settings.php:306
 msgid "Uses the saved settings, so save changes first. This check is free."
 msgstr ""
 "Bruker de lagrede innstillingene, så lagre endringer først. Testen er gratis."
 
-#: includes/class-aipf-settings.php:307
+#: includes/class-aipf-settings.php:311
 msgid "Prompts"
 msgstr "Instrukser"
 
-#: includes/class-aipf-settings.php:310
-msgid "Instructions for Claude"
-msgstr "Instrukser til Claude"
-
-#: includes/class-aipf-settings.php:313
-msgid ""
-"Sent with every request as the system prompt: how Claude should judge photos "
-"and format its feedback. Users do not see it."
-msgstr ""
-"Sendes med hver forespørsel som systeminstruks: hvordan Claude skal vurdere "
-"bilder og formatere tilbakemeldingen. Brukerne ser den ikke."
+#: includes/class-aipf-settings.php:314
+msgid "Instructions: Gentle tips"
+msgstr "Instrukser: Forsiktige tips"
 
 #: includes/class-aipf-settings.php:317
+msgid ""
+"System prompt when the user chooses \"Gentle tips\" in feedback mode: how "
+"Claude should judge photos and format its feedback. Users do not see it."
+msgstr "Systeminstruks når brukeren velger «Forsiktige tips» i tilbakemeldingsmodus: hvordan Claude skal vurdere bilder og formatere tilbakemeldingen. Brukerne ser den ikke."
+
+#: includes/class-aipf-settings.php:321
+msgid "Instructions: Thorough critique"
+msgstr "Instrukser: Grundig kritikk"
+
+#. translators: 1: shortcode attribute for gentle tips only, 2: for thorough critique only
+#: includes/class-aipf-settings.php:328
+#, php-format
+msgid ""
+"System prompt when the user chooses \"Thorough critique\". Users choose in "
+"the form; to offer only one of them, add %1$s or %2$s to the shortcode."
+msgstr "Systeminstruks når brukeren velger «Grundig kritikk». Brukerne velger i skjemaet; for å tilby bare én av dem, legg til %1$s eller %2$s i kortkoden."
+
+#: includes/class-aipf-settings.php:337
 msgid "Default prompt"
 msgstr "Standardtekst"
 
-#: includes/class-aipf-settings.php:320
+#: includes/class-aipf-settings.php:340
 msgid ""
 "Pre-filled in the text field under the photo. Users can edit it; if they "
 "empty the field, this text is used."
@@ -325,12 +335,12 @@ msgstr ""
 "Forhåndsutfylt i tekstfeltet under bildet. Brukerne kan endre den; tømmer de "
 "feltet, brukes denne teksten."
 
-#: includes/class-aipf-settings.php:325
+#: includes/class-aipf-settings.php:345
 msgid "Scorecard"
 msgstr "Scorekort"
 
 #. translators: 1: shortcode with scorecard mode, 2: shortcode without print button
-#: includes/class-aipf-settings.php:330
+#: includes/class-aipf-settings.php:350
 #, php-format
 msgid ""
 "Use %1$s to show a scorecard instead of free-text feedback. Add print=\"no\" "
@@ -340,11 +350,11 @@ msgstr ""
 "til print=\"no\" for å skjule knappen for utskrift / lagring som PDF, f.eks. "
 "%2$s."
 
-#: includes/class-aipf-settings.php:338
+#: includes/class-aipf-settings.php:358
 msgid "Scorecard instructions"
 msgstr "Instrukser for scorekort"
 
-#: includes/class-aipf-settings.php:341
+#: includes/class-aipf-settings.php:361
 msgid ""
 "System prompt in scorecard mode, used instead of \"Instructions for "
 "Claude\". Describe what each score means, so scores stay consistent. The "
@@ -354,12 +364,12 @@ msgstr ""
 "Claude». Beskriv hva hver poengsum betyr, så poengene blir konsistente. "
 "Oppsettet av svaret bestemmes av utvidelsen."
 
-#: includes/class-aipf-settings.php:345
+#: includes/class-aipf-settings.php:365
 msgid "Categories"
 msgstr "Kategorier"
 
 #. translators: %d: maximum number of categories
-#: includes/class-aipf-settings.php:351
+#: includes/class-aipf-settings.php:371
 #, php-format
 msgid ""
 "One per line, at most %d. Each is scored from 1 to 10; the overall score is "
@@ -368,31 +378,31 @@ msgstr ""
 "Én per linje, maks %d. Hver får poeng fra 1 til 10; totalpoengsummen er "
 "gjennomsnittet."
 
-#: includes/class-aipf-settings.php:358
+#: includes/class-aipf-settings.php:378
 msgid "Access and limits"
 msgstr "Tilgang og grenser"
 
-#: includes/class-aipf-settings.php:361
+#: includes/class-aipf-settings.php:381
 msgid "Who can use it"
 msgstr "Hvem kan bruke den"
 
-#: includes/class-aipf-settings.php:370
+#: includes/class-aipf-settings.php:390
 msgid "Leave all unchecked to allow every logged-in user."
 msgstr "La alle stå umarkert for å gi alle innloggede brukere tilgang."
 
-#: includes/class-aipf-settings.php:375
+#: includes/class-aipf-settings.php:395
 msgid "Requests per user per day"
 msgstr "Vurderinger per bruker per dag"
 
-#: includes/class-aipf-settings.php:378
+#: includes/class-aipf-settings.php:398
 msgid "0 means no limit. Only successful requests count."
 msgstr "0 betyr ingen grense. Bare vellykkede vurderinger telles."
 
-#: includes/class-aipf-settings.php:382
+#: includes/class-aipf-settings.php:402
 msgid "Maximum image size (MB)"
 msgstr "Maksimal bildestørrelse (MB)"
 
-#: includes/class-aipf-settings.php:385
+#: includes/class-aipf-settings.php:405
 msgid ""
 "Largest file the server accepts, at most 5 MB (the Claude API limit). Users "
 "can pick photos up to 20 MB: the browser scales them down to the resolution "
@@ -404,15 +414,15 @@ msgstr ""
 "oppløsningen Claude bruker før opplasting, noe som vanligvis gir filer på 1–"
 "2 MB. Serverens upload_max_filesize gjelder også."
 
-#: includes/class-aipf-settings.php:390
+#: includes/class-aipf-settings.php:410
 msgid "Usage log"
 msgstr "Brukslogg"
 
-#: includes/class-aipf-settings.php:393
+#: includes/class-aipf-settings.php:413
 msgid "Log usage"
 msgstr "Logg bruk"
 
-#: includes/class-aipf-settings.php:397
+#: includes/class-aipf-settings.php:417
 msgid ""
 "Write a line to a log file for each review: time, user ID, username, mode "
 "and result"
@@ -420,7 +430,7 @@ msgstr ""
 "Skriv en linje i en loggfil for hver vurdering: tidspunkt, bruker-ID, "
 "brukernavn, modus og resultat"
 
-#: includes/class-aipf-settings.php:400
+#: includes/class-aipf-settings.php:420
 msgid ""
 "One file per month. The log contains personal data, so mention it in your "
 "privacy policy. To keep it outside the web folder, define AIPF_LOG_DIR in wp-"
@@ -430,213 +440,240 @@ msgstr ""
 "personvernerklæringen. For å lagre den utenfor webmappen kan du definere "
 "AIPF_LOG_DIR i wp-config.php."
 
-#: includes/class-aipf-settings.php:403
+#: includes/class-aipf-settings.php:423
 msgid "This month's file:"
 msgstr "Denne månedens fil:"
 
-#: includes/class-aipf-settings.php:409
+#: includes/class-aipf-settings.php:429
 msgid "Keep logs for (months)"
 msgstr "Behold loggene i (måneder)"
 
-#: includes/class-aipf-settings.php:412
+#: includes/class-aipf-settings.php:432
 msgid ""
 "Monthly log files older than this are deleted automatically, once a day and "
 "when you save these settings. 0 keeps them forever. Keep logs no longer than "
 "you need them."
-msgstr "Månedlige loggfiler som er eldre enn dette, slettes automatisk én gang i døgnet og når du lagrer innstillingene. 0 beholder dem for alltid. Ikke behold loggene lenger enn du trenger dem."
+msgstr ""
+"Månedlige loggfiler som er eldre enn dette, slettes automatisk én gang i "
+"døgnet og når du lagrer innstillingene. 0 beholder dem for alltid. Ikke "
+"behold loggene lenger enn du trenger dem."
 
-#: includes/class-aipf-settings.php:418
+#: includes/class-aipf-settings.php:438
 msgid "Latest entries"
 msgstr "Siste oppføringer"
 
-#: includes/class-aipf-settings.php:423
+#: includes/class-aipf-settings.php:443
 msgid "Time"
 msgstr "Tidspunkt"
 
-#: includes/class-aipf-settings.php:424
+#: includes/class-aipf-settings.php:444
 msgid "User ID"
 msgstr "Bruker-ID"
 
-#: includes/class-aipf-settings.php:425
+#: includes/class-aipf-settings.php:445
 msgid "Username"
 msgstr "Brukernavn"
 
-#: includes/class-aipf-settings.php:426
+#: includes/class-aipf-settings.php:446
 msgid "Mode"
 msgstr "Modus"
 
-#: includes/class-aipf-settings.php:427
+#: includes/class-aipf-settings.php:447
 msgid "Result"
 msgstr "Resultat"
 
-#: includes/class-aipf-shortcode.php:35
+#: includes/class-aipf-shortcode.php:38
 msgid "AI photo review"
 msgstr "AI-bildevurdering"
 
-#: includes/class-aipf-shortcode.php:36
+#: includes/class-aipf-shortcode.php:39
 msgid "Get constructive feedback on your photos and develop as a photographer."
 msgstr ""
 "Få konstruktive tilbakemeldinger på bildene dine og utvikle deg som fotograf."
 
 #. translators: %s: login link
-#: includes/class-aipf-shortcode.php:47
+#: includes/class-aipf-shortcode.php:50
 #, php-format
 msgid "Please %s to get feedback on your photos."
 msgstr "%s for å få tilbakemelding på bildene dine."
 
-#: includes/class-aipf-shortcode.php:48
+#: includes/class-aipf-shortcode.php:51
 msgid "log in"
 msgstr "Logg inn"
 
-#: includes/class-aipf-shortcode.php:58
+#: includes/class-aipf-shortcode.php:61
 msgid "Add an Anthropic API key to enable photo feedback."
 msgstr "Legg inn en Anthropic API-nøkkel for å aktivere bildevurdering."
 
-#: includes/class-aipf-shortcode.php:60
+#: includes/class-aipf-shortcode.php:63
 msgid "Photo feedback is not available right now."
 msgstr "Bildevurdering er ikke tilgjengelig akkurat nå."
 
-#: includes/class-aipf-shortcode.php:91
+#: includes/class-aipf-shortcode.php:70
+msgid "Gentle tips"
+msgstr "Forsiktige tips"
+
+#: includes/class-aipf-shortcode.php:70
+msgid "Encouraging, with the few changes that matter most"
+msgstr "Oppmuntrende, med de få endringene som betyr mest"
+
+#: includes/class-aipf-shortcode.php:71
+msgid "Thorough critique"
+msgstr "Grundig kritikk"
+
+#: includes/class-aipf-shortcode.php:71
+msgid "Honest and detailed, like a competition judge"
+msgstr "Ærlig og detaljert, som en konkurransedommer"
+
+#: includes/class-aipf-shortcode.php:100
 msgid "Please choose a photo first."
 msgstr "Velg et bilde først."
 
-#: includes/class-aipf-shortcode.php:93
+#: includes/class-aipf-shortcode.php:102
 msgid "Please choose a JPEG, PNG or WebP image."
 msgstr "Velg et bilde i JPEG-, PNG- eller WebP-format."
 
-#: includes/class-aipf-shortcode.php:94
+#: includes/class-aipf-shortcode.php:103
 msgid "This file could not be read as an image."
 msgstr "Filen kunne ikke leses som et bilde."
 
-#: includes/class-aipf-shortcode.php:95
+#: includes/class-aipf-shortcode.php:104
 msgid "Preparing your photo…"
 msgstr "Klargjør bildet …"
 
-#: includes/class-aipf-shortcode.php:96
+#: includes/class-aipf-shortcode.php:105
 msgid "Claude is looking at your photo. This can take up to a minute…"
 msgstr "Claude ser på bildet ditt. Dette kan ta opptil ett minutt …"
 
-#: includes/class-aipf-shortcode.php:97
+#: includes/class-aipf-shortcode.php:106
 msgid "Something went wrong. Please try again."
 msgstr "Noe gikk galt. Prøv igjen."
 
-#: includes/class-aipf-shortcode.php:98
+#: includes/class-aipf-shortcode.php:107
 msgid "(The feedback was cut short.)"
 msgstr "(Tilbakemeldingen ble avkortet.)"
 
 #. translators: %d: number of requests
-#: includes/class-aipf-shortcode.php:100 includes/class-aipf-shortcode.php:167
+#: includes/class-aipf-shortcode.php:109 includes/class-aipf-shortcode.php:193
 #, php-format
 msgid "Reviews left today: %d"
 msgstr "Vurderinger igjen i dag: %d"
 
-#: includes/class-aipf-shortcode.php:101
+#: includes/class-aipf-shortcode.php:110
 msgid "Print / save as PDF"
 msgstr "Skriv ut / lagre som PDF"
 
-#: includes/class-aipf-shortcode.php:102
+#: includes/class-aipf-shortcode.php:111
 msgid "Photo feedback"
 msgstr "Tilbakemelding på bildet"
 
-#: includes/class-aipf-shortcode.php:103
+#: includes/class-aipf-shortcode.php:112
+msgid "Type"
+msgstr "Type"
+
+#: includes/class-aipf-shortcode.php:114
 msgid "Photo scorecard"
 msgstr "Scorekort for bildet"
 
-#: includes/class-aipf-shortcode.php:104
+#: includes/class-aipf-shortcode.php:115
 msgid "Image"
 msgstr "Bilde"
 
-#: includes/class-aipf-shortcode.php:105
+#: includes/class-aipf-shortcode.php:116
 msgid "Date"
 msgstr "Dato"
 
-#: includes/class-aipf-shortcode.php:106
+#: includes/class-aipf-shortcode.php:117
 msgid "Overall score"
 msgstr "Totalpoeng"
 
-#: includes/class-aipf-shortcode.php:107
+#: includes/class-aipf-shortcode.php:118
 msgid "Scores"
 msgstr "Poeng"
 
-#: includes/class-aipf-shortcode.php:108
+#: includes/class-aipf-shortcode.php:119
 msgid "Category"
 msgstr "Kategori"
 
-#: includes/class-aipf-shortcode.php:109
+#: includes/class-aipf-shortcode.php:120
 msgid "Score"
 msgstr "Poeng"
 
-#: includes/class-aipf-shortcode.php:110
+#: includes/class-aipf-shortcode.php:121
 msgid "Notes"
 msgstr "Kommentar"
 
-#: includes/class-aipf-shortcode.php:111
+#: includes/class-aipf-shortcode.php:122
 msgid "Overall"
 msgstr "Totalt"
 
-#: includes/class-aipf-shortcode.php:112
+#: includes/class-aipf-shortcode.php:123
 msgid "First impression"
 msgstr "Førsteinntrykk"
 
-#: includes/class-aipf-shortcode.php:113
+#: includes/class-aipf-shortcode.php:124
 msgid "What's working"
 msgstr "Dette fungerer"
 
-#: includes/class-aipf-shortcode.php:114
+#: includes/class-aipf-shortcode.php:125
 msgid "What's not"
 msgstr "Dette fungerer mindre godt"
 
-#: includes/class-aipf-shortcode.php:115
+#: includes/class-aipf-shortcode.php:126
 msgid "Easy fixes"
 msgstr "Enkle forbedringer"
 
-#: includes/class-aipf-shortcode.php:116
+#: includes/class-aipf-shortcode.php:127
 msgid "Bottom line"
 msgstr "Oppsummert"
 
-#: includes/class-aipf-shortcode.php:117
+#: includes/class-aipf-shortcode.php:128
 msgid "Title ideas"
 msgstr "Tittelforslag"
 
-#: includes/class-aipf-shortcode.php:118
+#: includes/class-aipf-shortcode.php:129
 msgid "Serious"
 msgstr "Seriøs"
 
-#: includes/class-aipf-shortcode.php:119
+#: includes/class-aipf-shortcode.php:130
 msgid "Poetic"
 msgstr "Poetisk"
 
-#: includes/class-aipf-shortcode.php:120
+#: includes/class-aipf-shortcode.php:131
 msgid "Funny"
 msgstr "Morsom"
 
-#: includes/class-aipf-shortcode.php:137
+#: includes/class-aipf-shortcode.php:148
 msgid "Drop your photo here"
 msgstr "Dra bildet ditt hit"
 
-#: includes/class-aipf-shortcode.php:138
+#: includes/class-aipf-shortcode.php:149
 msgid "or click to choose a photo"
 msgstr "eller klikk for å velge et bilde"
 
 #. translators: %d: size in MB
-#: includes/class-aipf-shortcode.php:142
+#: includes/class-aipf-shortcode.php:153
 #, php-format
 msgid "JPEG, PNG or WebP · Max. %d MB"
 msgstr "JPEG, PNG eller WebP · Maks. %d MB"
 
-#: includes/class-aipf-shortcode.php:149
+#: includes/class-aipf-shortcode.php:160
 msgid "Click or drop to choose another photo"
 msgstr "Klikk eller slipp et nytt bilde for å bytte"
 
-#: includes/class-aipf-shortcode.php:154
+#: includes/class-aipf-shortcode.php:166
+msgid "Type of feedback"
+msgstr "Type tilbakemelding"
+
+#: includes/class-aipf-shortcode.php:180
 msgid "What would you like feedback on?"
 msgstr "Hva ønsker du tilbakemelding på? (du kan selv endre på instruksjonene)"
 
-#: includes/class-aipf-shortcode.php:158
+#: includes/class-aipf-shortcode.php:184
 msgid "Analyse photo"
 msgstr "Analyser bildet"
 
-#: includes/class-aipf-shortcode.php:162
+#: includes/class-aipf-shortcode.php:188
 msgid ""
 "Your photo is sent to Anthropic's Claude API for review. It is not saved on "
 "this site."
