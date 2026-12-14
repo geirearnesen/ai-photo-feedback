@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AI Photo Feedback 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 19:22+0100\n"
+"POT-Creation-Date: 2026-12-14 10:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,7 +25,7 @@ msgstr ""
 "i utvidelsesmappen."
 
 #: includes/class-aipf-feedback-service.php:34
-#: includes/class-aipf-rest-controller.php:49
+#: includes/class-aipf-rest-controller.php:50
 msgid ""
 "Photo feedback is not set up yet. Please contact the site administrator."
 msgstr ""
@@ -119,43 +119,43 @@ msgstr "Claude API-et begrenser antall forespørsler. Prøv igjen om litt."
 msgid "Could not connect to the Claude API from this server: "
 msgstr "Fikk ikke kontakt med Claude API-et fra denne serveren: "
 
-#: includes/class-aipf-rest-controller.php:36
+#: includes/class-aipf-rest-controller.php:37
 msgid "Please log in to get feedback on your photos."
 msgstr "Logg inn for å få tilbakemelding på bildene dine."
 
-#: includes/class-aipf-rest-controller.php:39
+#: includes/class-aipf-rest-controller.php:40
 #: includes/class-aipf-shortcode.php:56
 msgid "Your account does not have access to photo feedback."
 msgstr "Kontoen din har ikke tilgang til bildevurdering."
 
-#: includes/class-aipf-rest-controller.php:54
+#: includes/class-aipf-rest-controller.php:55
 msgid "You have reached today's limit. Please come back tomorrow."
 msgstr "Du har nådd dagens grense. Kom gjerne tilbake i morgen."
 
-#: includes/class-aipf-rest-controller.php:65
+#: includes/class-aipf-rest-controller.php:66
 #: includes/class-aipf-settings.php:49
 msgid "Please give me feedback on this photo."
 msgstr "Gi meg gjerne tilbakemelding på dette bildet."
 
-#: includes/class-aipf-rest-controller.php:71
+#: includes/class-aipf-rest-controller.php:72
 msgid "Your previous photo is still being reviewed. Please wait."
 msgstr "Det forrige bildet ditt vurderes fortsatt. Vent litt."
 
-#: includes/class-aipf-rest-controller.php:111
+#: includes/class-aipf-rest-controller.php:112
 msgid "Please choose a photo to upload."
 msgstr "Velg et bilde å laste opp."
 
-#: includes/class-aipf-rest-controller.php:117
-#: includes/class-aipf-rest-controller.php:131
+#: includes/class-aipf-rest-controller.php:118
+#: includes/class-aipf-rest-controller.php:132
 msgid "The upload failed. Please try again."
 msgstr "Opplastingen mislyktes. Prøv igjen."
 
-#: includes/class-aipf-rest-controller.php:126
+#: includes/class-aipf-rest-controller.php:127
 msgid "Please upload a JPEG, PNG or WebP image."
 msgstr "Last opp et bilde i JPEG-, PNG- eller WebP-format."
 
 #. translators: %d: size in MB
-#: includes/class-aipf-rest-controller.php:166
+#: includes/class-aipf-rest-controller.php:178
 #: includes/class-aipf-shortcode.php:83
 #, php-format
 msgid "The image is too large. The maximum is %d MB."
@@ -309,7 +309,10 @@ msgstr "Instrukser: Forsiktige tips"
 msgid ""
 "System prompt when the user chooses \"Gentle tips\" in feedback mode: how "
 "Claude should judge photos and format its feedback. Users do not see it."
-msgstr "Systeminstruks når brukeren velger «Forsiktige tips» i tilbakemeldingsmodus: hvordan Claude skal vurdere bilder og formatere tilbakemeldingen. Brukerne ser den ikke."
+msgstr ""
+"Systeminstruks når brukeren velger «Forsiktige tips» i tilbakemeldingsmodus: "
+"hvordan Claude skal vurdere bilder og formatere tilbakemeldingen. Brukerne "
+"ser den ikke."
 
 #: includes/class-aipf-settings.php:321
 msgid "Instructions: Thorough critique"
@@ -321,7 +324,9 @@ msgstr "Instrukser: Grundig kritikk"
 msgid ""
 "System prompt when the user chooses \"Thorough critique\". Users choose in "
 "the form; to offer only one of them, add %1$s or %2$s to the shortcode."
-msgstr "Systeminstruks når brukeren velger «Grundig kritikk». Brukerne velger i skjemaet; for å tilby bare én av dem, legg til %1$s eller %2$s i kortkoden."
+msgstr ""
+"Systeminstruks når brukeren velger «Grundig kritikk». Brukerne velger i "
+"skjemaet; for å tilby bare én av dem, legg til %1$s eller %2$s i kortkoden."
 
 #: includes/class-aipf-settings.php:337
 msgid "Default prompt"
@@ -680,3 +685,13 @@ msgid ""
 msgstr ""
 "Bildet sendes til Anthropics Claude API for vurdering og lagres ikke på "
 "dette nettstedet."
+
+#: includes/class-aipf-users-column.php:21
+msgid "Photo reviews"
+msgstr "Bildevurderinger"
+
+#. translators: %s: number of reviews today
+#: includes/class-aipf-users-column.php:35
+#, php-format
+msgid "%s today"
+msgstr "%s i dag"

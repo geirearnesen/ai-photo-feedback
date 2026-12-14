@@ -9,6 +9,7 @@ final class AIPF_Rest_Controller {
 
 	public const NAMESPACE = 'aipf/v1';
 	private const USAGE_META = 'aipf_usage';
+	public const TOTAL_META  = 'aipf_usage_total';
 	private const MAX_PROMPT_CHARS = 2000;
 
 	public static function init(): void {
@@ -142,12 +143,23 @@ final class AIPF_Rest_Controller {
 		if ( $limit <= 0 ) {
 			return null;
 		}
+		return max( 0, $limit - self::used_today( $user_id ) );
+	}
+
+	/** Successful reviews today (site timezone). */
+	public static function used_today( int $user_id ): int {
 		$usage = get_user_meta( $user_id, self::USAGE_META, true );
-		$used  = ( is_array( $usage ) && ( $usage['date'] ?? '' ) === current_time( 'Y-m-d' ) ) ? (int) $usage['count'] : 0;
-		return max( 0, $limit - $used );
+		return ( is_array( $usage ) && ( $usage['date'] ?? '' ) === current_time( 'Y-m-d' ) ) ? (int) $usage['count'] : 0;
+	}
+
+	/** Successful reviews since the running total was added (version 1.5.0). */
+	public static function total( int $user_id ): int {
+		return (int) get_user_meta( $user_id, self::TOTAL_META, true );
 	}
 
 	private static function count_usage( int $user_id ): void {
+		update_user_meta( $user_id, self::TOTAL_META, self::total( $user_id ) + 1 );
+
 		$today = current_time( 'Y-m-d' );
 		$usage = get_user_meta( $user_id, self::USAGE_META, true );
 		$count = ( is_array( $usage ) && ( $usage['date'] ?? '' ) === $today ) ? (int) $usage['count'] : 0;

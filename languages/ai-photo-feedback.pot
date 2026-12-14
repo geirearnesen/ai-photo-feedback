@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AI Photo Feedback\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 19:22+0100\n"
+"POT-Creation-Date: 2026-12-14 10:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,7 +24,7 @@ msgid ""
 msgstr ""
 
 #: includes/class-aipf-feedback-service.php:34
-#: includes/class-aipf-rest-controller.php:49
+#: includes/class-aipf-rest-controller.php:50
 msgid ""
 "Photo feedback is not set up yet. Please contact the site administrator."
 msgstr ""
@@ -113,43 +113,43 @@ msgstr ""
 msgid "Could not connect to the Claude API from this server: "
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:36
+#: includes/class-aipf-rest-controller.php:37
 msgid "Please log in to get feedback on your photos."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:39
+#: includes/class-aipf-rest-controller.php:40
 #: includes/class-aipf-shortcode.php:56
 msgid "Your account does not have access to photo feedback."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:54
+#: includes/class-aipf-rest-controller.php:55
 msgid "You have reached today's limit. Please come back tomorrow."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:65
+#: includes/class-aipf-rest-controller.php:66
 #: includes/class-aipf-settings.php:49
 msgid "Please give me feedback on this photo."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:71
+#: includes/class-aipf-rest-controller.php:72
 msgid "Your previous photo is still being reviewed. Please wait."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:111
+#: includes/class-aipf-rest-controller.php:112
 msgid "Please choose a photo to upload."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:117
-#: includes/class-aipf-rest-controller.php:131
+#: includes/class-aipf-rest-controller.php:118
+#: includes/class-aipf-rest-controller.php:132
 msgid "The upload failed. Please try again."
 msgstr ""
 
-#: includes/class-aipf-rest-controller.php:126
+#: includes/class-aipf-rest-controller.php:127
 msgid "Please upload a JPEG, PNG or WebP image."
 msgstr ""
 
 #. translators: %d: size in MB
-#: includes/class-aipf-rest-controller.php:166
+#: includes/class-aipf-rest-controller.php:178
 #: includes/class-aipf-shortcode.php:83
 #, php-format
 msgid "The image is too large. The maximum is %d MB."
@@ -641,4 +641,14 @@ msgstr ""
 msgid ""
 "Your photo is sent to Anthropic's Claude API for review. It is not saved on "
 "this site."
+msgstr ""
+
+#: includes/class-aipf-users-column.php:21
+msgid "Photo reviews"
+msgstr ""
+
+#. translators: %s: number of reviews today
+#: includes/class-aipf-users-column.php:35
+#, php-format
+msgid "%s today"
 msgstr ""
